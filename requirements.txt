@@ -1,0 +1,3 @@
+# Runtime needs only the Python standard library (tkinter, urllib, zipfile...).
+# This file lists what's needed to BUILD the .exe.
+pyinstaller>=6.0

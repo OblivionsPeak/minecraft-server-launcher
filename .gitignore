@@ -1,0 +1,12 @@
+# Build artifacts
+build/
+dist/
+*.spec
+__pycache__/
+*.pyc
+
+# Downloaded at runtime (never commit these)
+server/
+jre/
+jre.zip
+*.jar
