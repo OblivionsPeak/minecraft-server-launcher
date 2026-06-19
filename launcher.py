@@ -152,7 +152,7 @@ def ensure_server_jar(log):
 def ensure_eula(accepted: bool):
     os.makedirs(SERVER_DIR, exist_ok=True)
     with open(EULA_FILE, "w", encoding="utf-8") as f:
-        f.write("# Accepted via Minecraft Server Launcher (parent confirmed)\n")
+        f.write("# Accepted via Minecraft Server Launcher\n")
         f.write(f"eula={'true' if accepted else 'false'}\n")
 
 
@@ -263,7 +263,7 @@ class LauncherApp(tk.Tk):
         eula_row = tk.Frame(self, bg="#1b1b1f")
         eula_row.pack(fill="x", padx=14, pady=(2, 4))
         tk.Checkbutton(eula_row, variable=self.eula_var,
-                       text="A parent agrees to the Minecraft EULA",
+                       text="I accept the Minecraft EULA",
                        fg="#cfcfcf", bg="#1b1b1f", selectcolor="#1b1b1f",
                        activebackground="#1b1b1f", activeforeground="#cfcfcf").pack(side="left")
         tk.Button(eula_row, text="read EULA", relief="flat", bg="#1b1b1f", fg="#7CC4FC",
@@ -326,8 +326,8 @@ class LauncherApp(tk.Tk):
         if not self.eula_var.get():
             messagebox.showwarning(
                 APP_NAME,
-                "A parent needs to tick the Minecraft EULA checkbox before the "
-                "server can start. Click 'read EULA' to review it.")
+                "Please tick the Minecraft EULA checkbox before the server can "
+                "start. Click 'read EULA' to review it.")
             return
         self.start_btn.config(state="disabled")
         self.status.config(text="● Starting…", fg="#ffcf5c")
